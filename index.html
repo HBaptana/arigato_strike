@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1a0033">
+<title>ARIGATO STRIKE</title>
+<link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFSSUdBVE8gU1RSSUtFIiwKICAic2hvcnRfbmFtZSI6ICJBUklHQVRPIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxYTAwMzMiLAogICJ0aGVtZV9jb2xvciI6ICIjMWEwMDMzIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLCUzQ3N2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMDAgMTAwJyUzRSUzQ3JlY3Qgd2lkdGg9JzEwMCcgaGVpZ2h0PScxMDAnIGZpbGw9JyUyMzFhMDAzMycvJTNFJTNDdGV4dCB4PSc1MCcgeT0nNjUnIGZvbnQtc2l6ZT0nNjAnIHRleHQtYW5jaG9yPSdtaWRkbGUnJTNF4pqh77iPJTNDL3RleHQlM0UlM0Mvc3ZnJTNFIiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Press Start 2P', cursive;
+  background: linear-gradient(180deg, #0a0015 0%, #1a0033 50%, #2d0052 100%);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  touch-action: manipulation;
+}
+
+/* サイバーパンク背景 */
+.cyber-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cyber-grid {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background-image: 
+    linear-gradient(0deg, transparent 24%, rgba(255, 0, 255, 0.2) 25%, rgba(255, 0, 255, 0.2) 26%, transparent 27%, transparent 74%, rgba(255, 0, 255, 0.2) 75%, rgba(255, 0, 255, 0.2) 76%, transparent 77%, transparent),
+    linear-gradient(90deg, transparent 24%, rgba(0, 255, 255, 0.2) 25%, rgba(0, 255, 255, 0.2) 26%, transparent 27%, transparent 74%, rgba(0, 255, 255, 0.2) 75%, rgba(0, 255, 255, 0.2) 76%, transparent 77%, transparent);
+  background-size: 50px 50px;
+  animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 15px;
+  padding-bottom: 80px;
+}
+
+/* インストールバナー */
+.install-banner {
+  background: linear-gradient(135deg, #ff00ff, #00ffff);
+  padding: 15px;
+  text-align: center;
+  font-size: 10px;
+  cursor: pointer;
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(255, 0, 255, 0.5);
+}
+
+.install-banner.show {
+  display: block;
+}
+
+/* グローバルピースメーター */
+.global-meter {
+  background: rgba(0, 0, 0, 0.7);
+  border: 3px solid #ff00ff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+}
+
+.global-meter h2 {
+  font-size: 11px;
+  color: #ffff00;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px #ffff00;
+}
+
+.peace-bar-container {
+  background: #1a0033;
+  border: 2px solid #00ffff;
+  height: 25px;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+.peace-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+  transition: width 0.5s ease;
+  box-shadow: 0 0 20px rgba(255, 255, 0, 0.8);
+}
+
+.peace-text {
+  font-size: 7px;
+  text-align: center;
+  margin-top: 8px;
+  color: #00ffff;
+  line-height: 1.4;
+}
+
+/* プロフィールセクション */
+.profile {
+  background: rgba(0, 0, 0, 0.8);
+  border: 3px solid #ffff00;
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 15px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(255, 255, 0, 0.4);
+}
+
+.avatar-container {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 15px;
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  position: relative;
+  z-index: 2;
+}
+
+.aura {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 1;
+}
+
+.aura.active {
+  opacity: 1;
+  animation: auraGlow 2s ease-in-out infinite;
+}
+
+@keyframes auraGlow {
+  0%, 100% { 
+    box-shadow: 0 0 20px 10px rgba(255, 255, 0, 0.3);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px 20px rgba(255, 255, 0, 0.6);
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.aura.level2 {
+  animation: auraGlow2 1.5s ease-in-out infinite;
+}
+
+@keyframes auraGlow2 {
+  0%, 100% { 
+    box-shadow: 0 0 30px 15px rgba(255, 0, 255, 0.4), 0 0 50px 25px rgba(0, 255, 255, 0.3);
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 50px 25px rgba(255, 0, 255, 0.7), 0 0 80px 40px rgba(0, 255, 255, 0.5);
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+}
+
+.level-info {
+  font-size: 13px;
+  color: #ffff00;
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: 9px;
+  color: #ff00ff;
+  margin-bottom: 12px;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 12px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 7px;
+  color: #00ffff;
+}
+
+.stat-value {
+  font-size: 13px;
+  color: #ffff00;
+  text-shadow: 0 0 10px #ffff00;
+}
+
+.qr-code {
+  width: 100px;
+  height: 100px;
+  margin: 12px auto;
+  background: #fff;
+  border: 3px solid #00ffff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+}
+
+.user-id {
+  font-size: 7px;
+  color: #00ffff;
+  margin-top: 8px;
+}
+
+/* アクションボタン */
+.action-section {
+  margin-bottom: 15px;
+}
+
+.scan-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, #ff00ff, #00ffff);
+  border: 3px solid #ffff00;
+  border-radius: 10px;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 12px;
+  cursor: pointer;
+  transition: transform 0.1s;
+  box-shadow: 0 0 30px rgba(255, 0, 255, 0.6);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.scan-btn:active {
+  transform: scale(0.95);
+}
+
+/* 受け取りボタン */
+.receive-section {
+  margin-bottom: 15px;
+}
+
+.receive-info {
+  background: rgba(0, 255, 255, 0.1);
+  border: 2px solid #00ffff;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 10px;
+  font-size: 8px;
+  text-align: center;
+  color: #00ffff;
+  line-height: 1.6;
+}
+
+.share-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(135deg, #00ffff, #00ff88);
+  border: 3px solid #ffff00;
+  border-radius: 10px;
+  color: #000;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* エフェクト */
+.effect-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.arigato-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  font-size: 48px;
+  color: #ffff00;
+  text-shadow: 
+    0 0 10px #ff00ff,
+    0 0 20px #ff00ff,
+    0 0 30px #ff00ff,
+    0 0 40px #00ffff,
+    0 0 50px #00ffff;
+  opacity: 0;
+  font-family: 'Press Start 2P', cursive;
+  white-space: nowrap;
+}
+
+.arigato-burst.active {
+  animation: burstEffect 1.5s ease-out forwards;
+}
+
+@keyframes burstEffect {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    transform: translate(-50%, -50%) scale(1.5) rotate(10deg);
+    opacity: 1;
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.3) rotate(-5deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.energy-ball {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffff00, #ff00ff);
+  box-shadow: 0 0 30px #ffff00, 0 0 50px #ff00ff;
+  opacity: 0;
+}
+
+.energy-ball.active {
+  animation: energyFly 1.5s ease-out forwards;
+}
+
+@keyframes energyFly {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    transform: translate(300px, -400px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* モーダル */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  background: rgba(26, 0, 51, 0.98);
+  border: 3px solid #ff00ff;
+  border-radius: 15px;
+  padding: 25px;
+  max-width: 90%;
+  width: 340px;
+  text-align: center;
+  box-shadow: 0 0 50px rgba(255, 0, 255, 0.8);
+}
+
+.modal-content h3 {
+  font-size: 14px;
+  color: #ffff00;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #00ffff;
+  border-radius: 5px;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 11px;
+}
+
+.modal-btn {
+  padding: 12px 25px;
+  margin: 5px;
+  background: linear-gradient(135deg, #ff00ff, #00ffff);
+  border: 2px solid #ffff00;
+  border-radius: 5px;
+  color: #fff;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.modal-btn:active {
+  transform: scale(0.95);
+}
+</style>
+</head>
+<body>
+
+<!-- インストールバナー -->
+<div class="install-banner" id="installBanner" onclick="installApp()">
+  📱 ホーム画面に追加してアプリとして使う！
+</div>
+
+<div class="cyber-bg">
+  <div class="cyber-grid"></div>
+</div>
+
+<div class="container">
+  <!-- グローバルピースメーター -->
+  <div class="global-meter">
+    <h2>🌍 GLOBAL PEACE METER</h2>
+    <div class="peace-bar-container">
+      <div class="peace-bar" id="peaceBar"></div>
+    </div>
+    <div class="peace-text" id="peaceText">あと1,000ありがとうで世界の不機嫌モンスターを撃退!</div>
+  </div>
+
+  <!-- プロフィール -->
+  <div class="profile">
+    <div class="avatar-container">
+      <div class="aura" id="aura"></div>
+      <div class="avatar" id="avatar">🥋</div>
+    </div>
+    <div class="level-info">徳 Lv.<span id="level">1</span></div>
+    <div class="title" id="title">【見習い戦士】</div>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">送った</div>
+        <div class="stat-value" id="sent">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">受取った</div>
+        <div class="stat-value" id="received">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">徳ポイント</div>
+        <div class="stat-value" id="points">0</div>
+      </div>
+    </div>
+    <div class="qr-code">📱</div>
+    <div class="user-id">あなたのARIGATO ID: <span id="userId">HAPPY-001</span></div>
+  </div>
+
+  <!-- アクションボタン -->
+  <div class="action-section">
+    <button class="scan-btn" onclick="openSendModal()">⚡ SCAN QR / SEND ARIGATO! ⚡</button>
+  </div>
+
+  <!-- 受け取り情報 -->
+  <div class="receive-section">
+    <div class="receive-info">
+      👆 上のQRコードを相手に見せると<br>あなたに「ありがとう」が届きます!<br>
+      URLをシェアしても受け取れます 📲
+    </div>
+    <button class="share-btn" onclick="shareProfile()">📤 自分のプロフィールをシェア</button>
+  </div>
+</div>
+
+<!-- エフェクトコンテナ -->
+<div class="effect-container" id="effectContainer">
+  <div class="arigato-burst" id="arigatoBurst">ARIGATO!</div>
+  <div class="energy-ball" id="energyBall"></div>
+</div>
+
+<!-- 送信モーダル -->
+<div class="modal" id="sendModal">
+  <div class="modal-content">
+    <h3>📷 ARIGATO送信</h3>
+    <input type="text" id="targetId" placeholder="相手のID (例: HAPPY-002)" />
+    <div>
+      <button class="modal-btn" onclick="sendArigato()">送信!</button>
+      <button class="modal-btn" onclick="closeSendModal()">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// PWAインストール対応
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').classList.add('show');
+});
+
+async function installApp() {
+  if (!deferredPrompt) {
+    // iOSの場合の案内
+    if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+      alert('Safari の「共有」ボタン → 「ホーム画面に追加」でインストールできます！');
+    }
+    return;
+  }
+  
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  
+  if (outcome === 'accepted') {
+    document.getElementById('installBanner').classList.remove('show');
+  }
+  
+  deferredPrompt = null;
+}
+
+// ゲーム状態（メモリに保存）
+const gameState = {
+  sent: 0,
+  received: 0,
+  points: 0,
+  level: 1,
+  globalPeace: 4567,
+  userId: 'HAPPY-' + Math.floor(Math.random() * 9000 + 1000)
+};
+
+// 称号リスト
+const titles = [
+  { level: 1, title: '【見習い戦士】', emoji: '🥋' },
+  { level: 5, title: '【感謝の使者】', emoji: '⭐' },
+  { level: 10, title: '【徳の達人】', emoji: '🌟' },
+  { level: 20, title: '【平和の守護者】', emoji: '👑' },
+  { level: 50, title: '【世界のヒーロー】', emoji: '💎' }
+];
+
+// 初期化
+function init() {
+  // ローカルストレージから読み込み（利用可能な場合）
+  try {
+    const saved = localStorage.getItem('arigatoState');
+    if (saved) {
+      Object.assign(gameState, JSON.parse(saved));
+    }
+  } catch (e) {
+    console.log('localStorage not available');
+  }
+  
+  document.getElementById('userId').textContent = gameState.userId;
+  updateUI();
+}
+
+// ゲーム状態を保存
+function saveState() {
+  try {
+    localStorage.setItem('arigatoState', JSON.stringify(gameState));
+  } catch (e) {
+    console.log('localStorage not available');
+  }
+}
+
+// UI更新
+function updateUI() {
+  document.getElementById('sent').textContent = gameState.sent;
+  document.getElementById('received').textContent = gameState.received;
+  document.getElementById('points').textContent = gameState.points;
+  document.getElementById('level').textContent = gameState.level;
+  
+  // 称号更新
+  const sortedTitles = [...titles].sort((a, b) => b.level - a.level);
+  const currentTitle = sortedTitles.find(t => gameState.level >= t.level) || titles[0];
+  document.getElementById('title').textContent = currentTitle.title;
+  document.getElementById('avatar').textContent = currentTitle.emoji;
+  
+  // オーラ更新
+  const aura = document.getElementById('aura');
+  if (gameState.level >= 10) {
+    aura.className = 'aura active level2';
+  } else if (gameState.level >= 5) {
+    aura.className = 'aura active';
+  } else {
+    aura.className = 'aura';
+  }
+  
+  // グローバルピースメーター
+  const peacePercent = (gameState.globalPeace % 1000) / 10;
+  document.getElementById('peaceBar').style.width = peacePercent + '%';
+  const remaining = 1000 - (gameState.globalPeace % 1000);
+  document.getElementById('peaceText').textContent = 
+    `あと${remaining}ありがとうで世界の不機嫌モンスターを撃退!`;
+}
+
+// モーダル開閉
+function openSendModal() {
+  document.getElementById('sendModal').classList.add('active');
+}
+
+function closeSendModal() {
+  document.getElementById('sendModal').classList.remove('active');
+  document.getElementById('targetId').value = '';
+}
+
+// ARIGATO送信
+function sendArigato() {
+  const targetId = document.getElementById('targetId').value.trim();
+  
+  if (!targetId) {
+    alert('相手のIDを入力してください!');
+    return;
+  }
+  
+  closeSendModal();
+  
+  // エフェクト発動
+  triggerEffect();
+  
+  // ポイント加算（送った人にもポイントが入る!)
+  gameState.sent++;
+  gameState.points += 2;
+  gameState.globalPeace += 2;
+  
+  // レベルアップチェック
+  checkLevelUp();
+  
+  updateUI();
+  saveState();
+}
+
+// エフェクト発動
+function triggerEffect() {
+  const burst = document.getElementById('arigatoBurst');
+  const ball = document.getElementById('energyBall');
+  
+  // バイブレーション（対応デバイスのみ）
+  if ('vibrate' in navigator) {
+    navigator.vibrate([50, 100, 50]);
+  }
+  
+  // ARIGATO!バースト
+  burst.classList.add('active');
+  setTimeout(() => {
+    burst.classList.remove('active');
+  }, 1500);
+  
+  // エネルギーボール
+  ball.style.left = '50%';
+  ball.style.top = '50%';
+  ball.classList.add('active');
+  setTimeout(() => {
+    ball.classList.remove('active');
+  }, 1500);
+}
+
+// レベルアップチェック
+function checkLevelUp() {
+  const newLevel = Math.floor(gameState.points / 10) + 1;
+  if (newLevel > gameState.level) {
+    gameState.level = newLevel;
+    setTimeout(() => {
+      alert(`🎉 レベルアップ! 徳 Lv.${gameState.level} 🎉`);
+    }, 1500);
+  }
+}
+
+// 受け取りシミュレーション
+function simulateReceive() {
+  gameState.received++;
+  gameState.points += 3;
+  gameState.globalPeace += 3;
+  
+  checkLevelUp();
+  updateUI();
+  saveState();
+}
+
+// プロフィールシェア
+function shareProfile() {
+  const shareData = {
+    title: 'ARIGATO STRIKE',
+    text: `私に「ありがとう」を送ってください！\nID: ${gameState.userId}\n現在の徳レベル: Lv.${gameState.level}`,
+    url: window.location.href
+  };
+  
+  if (navigator.share) {
+    navigator.share(shareData).catch(() => {});
+  } else {
+    // フォールバック: クリップボードにコピー
+    const text = `${shareData.text}\n${shareData.url}`;
+    navigator.clipboard.writeText(text).then(() => {
+      alert('リンクをコピーしました！');
+    }).catch(() => {
+      alert(`あなたのID: ${gameState.userId}\nこのIDを相手に教えてください！`);
+    });
+  }
+}
+
+// 初期化実行
+init();
+
+// デモ用: ランダムで「ありがとう」を受け取る
+setInterval(() => {
+  if (Math.random() > 0.8) {
+    simulateReceive();
+  }
+}, 8000);
+</script>
+
+</body>
+</html>
